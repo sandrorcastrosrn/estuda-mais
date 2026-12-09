@@ -278,6 +278,10 @@ function disciplina(id) {
 }
 
 function capitulo(id,i) {
+  if (id === "portugues" && i === 0) {
+    window.location.href = "portugues/concordancia-verbal.html";
+    return;
+  }
   const d = disciplinas[id];
   mostrar(`
     <button onclick="disciplina('${id}')">← Voltar</button>
