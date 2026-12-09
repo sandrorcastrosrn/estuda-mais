@@ -163,7 +163,7 @@ const disciplinas = {
     recuperacao: true,
     capitulos: [
       "Concordância verbal",
-      "Segundo capítulo — a definir",
+      "Verbos: usos e efeitos de sentido",
       "Terceiro capítulo — a definir"
     ]
   },
@@ -267,7 +267,7 @@ function disciplina(id) {
     <p>${d.recuperacao?"Curso de recuperação escolar":"Estudos complementares"}</p>
     ${d.capitulos.length ? d.capitulos.map((c,i)=>`
       <article class="capitulo">
-        <span class="etiqueta pendente">Em preparação</span>
+<span class="etiqueta ${id === 'portugues' && i < 2 ? '' : 'pendente'}" style="${id === 'portugues' && i < 2 ? 'background:#e1f1e8;color:#21865a;' : ''}">${id === 'portugues' && i < 2 ? 'Disponível para estudo' : 'Em preparação'}</span>
         <h3>Capítulo ${i+1} — ${c}</h3>
         <button onclick="capitulo('${id}',${i})">
           Acessar capítulo
