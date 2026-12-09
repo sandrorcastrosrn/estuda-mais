@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estuda+ | Portal de Aprendizagem</title>
+<style>
+:root {
+  --azul: #17365d;
+  --verde: #21865a;
+  --fundo: #f1f5f9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--fundo);
+  color: #243247;
+}
+header {
+  background: var(--azul);
+  color: white;
+  padding: 22px 6%;
+}
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+header p { margin: 6px 0; }
+nav {
+  background: white;
+  padding: 12px 6%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #ddd;
+}
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: var(--azul);
+  color: white;
+}
+button:hover { filter: brightness(1.15); }
+nav button {
+  background: #eaf0f7;
+  color: var(--azul);
+}
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px;
+}
+.hero {
+  background: linear-gradient(120deg,#17365d,#285e96);
+  color: white;
+  padding: 35px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+.hero h2 {
+  font-size: 30px;
+  margin-top: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 3px 12px #17365d12;
+  border-top: 5px solid var(--azul);
+}
+.card h3 { margin: 12px 0; }
+.card p { line-height: 1.6; }
+.icone { font-size: 35px; }
+.portugues { border-color: #3265a8; }
+.geografia { border-color: #b28035; }
+.biologia { border-color: #21865a; }
+.matematica { border-color: #8055a5; }
+.etiqueta {
+  display: inline-block;
+  background: #e4f2e9;
+  color: #216744;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.pendente {
+  background: #eef1f5;
+  color: #64748b;
+}
+.capitulo {
+  background: white;
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+.capitulo button { margin-top: 8px; }
+.barra {
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  background: var(--verde);
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  font-size: 14px;
+}
+.aviso {
+  background: #fff7e5;
+  padding: 18px;
+  border-radius: 10px;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 Estuda+</h1>
+  <p>Portal de Aprendizagem | 9º ano</p>
+</header>
+
+<nav>
+  <button onclick="inicio()">Início</button>
+  <button onclick="disciplina('portugues')">Português</button>
+  <button onclick="disciplina('geografia')">Geografia</button>
+  <button onclick="disciplina('biologia')">Biologia</button>
+  <button onclick="disciplina('matematica')">Matemática</button>
+  <button onclick="biblioteca()">Biblioteca</button>
+  <button onclick="simulados()">Simulados</button>
+  <button onclick="desempenho()">Meu desempenho</button>
+</nav>
+
+<main id="conteudo"></main>
+
+<footer>
+  Estuda+ — Aprender um pouco mais a cada dia.
+</footer>
+
+<script>
+const disciplinas = {
+  portugues: {
+    nome: "Língua Portuguesa",
+    icone: "📚",
+    recuperacao: true,
+    capitulos: [
+      "Concordância verbal",
+      "Segundo capítulo — a definir",
+      "Terceiro capítulo — a definir"
+    ]
+  },
+  geografia: {
+    nome: "Geografia",
+    icone: "🌎",
+    recuperacao: true,
+    capitulos: [
+      "As relações internacionais na era da globalização",
+      "Desafios geopolíticos no século XXI"
+    ]
+  },
+  biologia: {
+    nome: "Biologia",
+    icone: "🧬",
+    recuperacao: true,
+    capitulos: [
+      "Teorias evolucionistas e a seleção natural"
+    ]
+  },
+  matematica: {
+    nome: "Matemática",
+    icone: "📐",
+    recuperacao: false,
+    capitulos: []
+  }
+};
+
+const ambientes = [
+  ["📖","Aprenda","Aulas teóricas e explicações."],
+  ["💡","Exemplos resolvidos","Aprendizagem passo a passo."],
+  ["📝","Resumo","Principais conceitos do capítulo."],
+  ["📊","Infográficos","Esquemas e recursos visuais."],
+  ["🃏","Cartões didáticos","Memorização e revisão."],
+  ["✏️","Pratique","Exercícios com correção imediata."],
+  ["📓","Atividades no caderno","Questões discursivas."],
+  ["📂","Apostila","Materiais de estudo em PDF."],
+  ["📋","Simulado","20 questões com três alternativas."],
+  ["🔄","Revisão dos erros","Retomada das dificuldades."]
+];
+
+const conteudo = document.getElementById("conteudo");
+
+function mostrar(html) {
+  conteudo.innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+function inicio() {
+  mostrar(`
+    <section class="hero">
+      <h2>Olá, estudante!</h2>
+      <p>O que vamos aprender hoje?</p>
+      <p>Estude no seu ritmo, pratique e acompanhe sua evolução.</p>
+    </section>
+    <h2>Minhas disciplinas</h2>
+    <div class="grid">
+      ${Object.entries(disciplinas).map(([id,d])=>`
+        <article class="card ${id}">
+          <div class="icone">${d.icone}</div>
+          <h3>${d.nome}</h3>
+          <span class="etiqueta">
+            ${d.recuperacao?"Recuperação escolar":"Estudos complementares"}
+          </span>
+          <p>${d.capitulos.length || "Novos"} capítulos de estudo</p>
+          <button onclick="disciplina('${id}')">
+            Acessar disciplina
+          </button>
+        </article>
+      `).join("")}
+    </div>
+    <h2>Central de aprendizagem</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="icone">📂</div>
+        <h3>Biblioteca</h3>
+        <p>Apostilas e materiais de estudo.</p>
+        <button onclick="biblioteca()">Acessar</button>
+      </article>
+      <article class="card">
+        <div class="icone">📋</div>
+        <h3>Central de simulados</h3>
+        <p>Teste seus conhecimentos.</p>
+        <button onclick="simulados()">Acessar</button>
+      </article>
+      <article class="card">
+        <div class="icone">📈</div>
+        <h3>Meu desempenho</h3>
+        <p>Acompanhe sua aprendizagem.</p>
+        <button onclick="desempenho()">Acessar</button>
+      </article>
+    </div>
+  `);
+}
+
+function disciplina(id) {
+  const d = disciplinas[id];
+  mostrar(`
+    <button onclick="inicio()">← Início</button>
+    <h2>${d.icone} ${d.nome}</h2>
+    <p>${d.recuperacao?"Curso de recuperação escolar":"Estudos complementares"}</p>
+    ${d.capitulos.length ? d.capitulos.map((c,i)=>`
+      <article class="capitulo">
+        <span class="etiqueta pendente">Em preparação</span>
+        <h3>Capítulo ${i+1} — ${c}</h3>
+        <button onclick="capitulo('${id}',${i})">
+          Acessar capítulo
+        </button>
+      </article>
+    `).join(""):`<div class="aviso">Os conteúdos desta disciplina serão incluídos posteriormente.</div>`}
+  `);
+}
+
+function capitulo(id,i) {
+  const d = disciplinas[id];
+  mostrar(`
+    <button onclick="disciplina('${id}')">← Voltar</button>
+    <h2>${d.icone} ${d.nome}</h2>
+    <h3>${d.capitulos[i]}</h3>
+    <p>Escolha uma etapa de aprendizagem.</p>
+    <div class="grid">
+      ${ambientes.map((a,j)=>`
+        <article class="card ${id}">
+          <div class="icone">${a[0]}</div>
+          <h3>${a[1]}</h3>
+          <p>${a[2]}</p>
+          <button onclick="ambiente('${id}',${i},${j})">
+            Acessar
+          </button>
+        </article>
+      `).join("")}
+    </div>
+  `);
+}
+
+function ambiente(id,i,j) {
+  mostrar(`
+    <button onclick="capitulo('${id}',${i})">← Voltar ao capítulo</button>
+    <h2>${ambientes[j][0]} ${ambientes[j][1]}</h2>
+    <h3>${disciplinas[id].capitulos[i]}</h3>
+    <div class="aviso">
+      Este material está em preparação.
+      O conteúdo será disponibilizado em breve.
+    </div>
+  `);
+}
+
+function biblioteca() {
+  mostrar(`
+    <button onclick="inicio()">← Início</button>
+    <h2>📂 Biblioteca de materiais</h2>
+    <div class="grid">
+      ${Object.entries(disciplinas).map(([id,d])=>`
+        <article class="card ${id}">
+          <h3>${d.icone} ${d.nome}</h3>
+          <p>Apostilas, resumos e atividades.</p>
+          <span class="etiqueta pendente">Em preparação</span>
+          <p><button onclick="disciplina('${id}')">Ver capítulos</button></p>
+        </article>
+      `).join("")}
+    </div>
+  `);
+}
+
+function simulados() {
+  mostrar(`
+    <button onclick="inicio()">← Início</button>
+    <h2>📋 Central de simulados</h2>
+    <p>Cada avaliação terá 20 questões e valerá 10 pontos.</p>
+    ${Object.entries(disciplinas).filter(([id,d])=>d.recuperacao).map(([id,d])=>`
+      <h3>${d.icone} ${d.nome}</h3>
+      ${d.capitulos.map((c,i)=>`
+        <article class="capitulo">
+          <h3>${c}</h3>
+          <p>20 questões • 3 alternativas • 50 minutos</p>
+          <span class="etiqueta pendente">Em preparação</span>
+          <p><button onclick="ambiente('${id}',${i},8)">Acessar simulado</button></p>
+        </article>
+      `).join("")}
+    `).join("")}
+  `);
+}
+
+function desempenho() {
+  mostrar(`
+    <button onclick="inicio()">← Início</button>
+    <h2>📈 Meu desempenho</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Aulas concluídas</h3>
+        <h2>0</h2>
+      </article>
+      <article class="card">
+        <h3>Simulados realizados</h3>
+        <h2>0</h2>
+      </article>
+      <article class="card">
+        <h3>Média das avaliações</h3>
+        <h2>—</h2>
+      </article>
+    </div>
+    <h2>Progresso por disciplina</h2>
+    ${Object.values(disciplinas).map(d=>`
+      <article class="capitulo">
+        <h3>${d.icone} ${d.nome}</h3>
+        <p>0% concluído</p>
+        <div class="barra"><span style="width:0%"></span></div>
+      </article>
+    `).join("")}
+    <div class="aviso">
+      Nenhuma atividade registrada. O acompanhamento será ativado com a inclusão dos exercícios e simulados.
+    </div>
+  `);
+}
+
+inicio();
+</script>
+</body>
+</html>
