@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estuda+ | Concordância verbal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#243247;font:17px Arial,sans-serif;line-height:1.7}
+header{background:#17365d;color:white;padding:25px 6%}
+header h1{margin:0}
+header a{color:white}
+nav{background:white;padding:15px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+main{max-width:950px;margin:auto;padding:24px}
+button{background:#17365d;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font:inherit}
+button:hover{background:#285e96}
+button:disabled{opacity:.5;cursor:default}
+.card{background:white;padding:25px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 12px #17365d12}
+.example{background:#eaf2fc;padding:16px;border-left:5px solid #3265a8;border-radius:6px}
+.good{background:#e3f4e9;color:#216744;padding:15px;border-radius:8px}
+.bad{background:#fce8e8;color:#a12626;padding:15px;border-radius:8px}
+.option{display:block;width:100%;text-align:left;background:#eaf0f7;color:#17365d;margin:10px 0}
+.option:hover,.selected{background:#3265a8;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.bar{height:10px;background:#dce3eb;border-radius:10px;overflow:hidden}
+.bar span{display:block;background:#21865a;height:100%}
+small{color:#64748b}
+h2,h3{color:#17365d}
+header h1{color:white}
+footer{text-align:center;padding:25px;color:#64748b}
+@media print{nav,button,header a,footer{display:none}body{background:white}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html">← Voltar ao Estuda+</a>
+<h1>📚 Concordância verbal</h1>
+<p>Língua Portuguesa • 9º ano • Recuperação</p>
+</header>
+<nav>
+<button onclick="inicio()">Início</button>
+<button onclick="aulas()">Aprenda</button>
+<button onclick="cartoes()">Cartões didáticos</button>
+<button onclick="praticar()">Pratique</button>
+<button onclick="caderno()">Caderno</button>
+<button onclick="simulado()">Simulado</button>
+<button onclick="desempenho()">Desempenho</button>
+</nav>
+<main id="app"></main>
+<footer>Estuda+ — Aprender um pouco mais a cada dia.</footer>
+
+<script>
+const app=document.getElementById("app");
+const chave="estuda-concordancia-v1";
+let dados={aulas:[],notas:[]};
+try{dados=JSON.parse(localStorage.getItem(chave))||dados}catch(e){}
+function salvar(){
+try{localStorage.setItem(chave,JSON.stringify(dados))}catch(e){}
+}
+function mostrar(html){
+app.innerHTML=html;
+window.scrollTo(0,0);
+}
+
+const licoes=[
+{
+titulo:"Sujeito simples e concordância",
+teoria:"O verbo concorda com o sujeito em pessoa e número. Para encontrar a forma correta, identifique o núcleo do sujeito, mesmo quando ele aparece depois do verbo.",
+exemplo:"A lista de exercícios estava sobre a mesa. O núcleo é lista, no singular. Chegaram os estudantes: o sujeito está depois do verbo, mas continua no plural.",
+resumo:"Identifique o sujeito, encontre seu núcleo e ajuste o verbo.",
+escrita:"Corrija e justifique: A quantidade de livros aumentaram. Chegou os convidados."
+},
+{
+titulo:"Nomes próprios, coletivos e expressões partitivas",
+teoria:"Com nomes próprios no plural, observe o artigo. Os coletivos normalmente exigem verbo no singular. Com complemento plural, coletivos e expressões partitivas podem admitir concordância no singular ou no plural.",
+exemplo:"Os Estados Unidos possuem grande influência. A maioria dos alunos participou ou participaram da atividade.",
+resumo:"Observe o artigo, o núcleo coletivo e o complemento.",
+escrita:"Escreva duas formas de concordância para uma frase iniciada por A maioria dos estudantes."
+},
+{
+titulo:"Porcentagens e expressões numéricas",
+teoria:"Na orientação didática do capítulo, porcentagens acompanhadas de substantivo concordam com esse substantivo. Sem complemento, observe o numeral. Expressões aproximativas seguem o numeral apresentado.",
+exemplo:"40% dos alunos participaram. 20% da população participou. Mais de um aluno faltou. Cerca de dez alunos faltaram.",
+resumo:"Observe o numeral e o substantivo que acompanha a porcentagem.",
+escrita:"Complete e justifique: 30% da turma (participar). Cerca de vinte pessoas (comparecer)."
+},
+{
+titulo:"Pronomes e concordância",
+teoria:"Com qual de nós, o verbo fica no singular. Com alguns de nós, admite-se concordância com alguns ou nós. O relativo que exige concordância com seu antecedente. O capítulo apresenta quem com verbo na terceira pessoa do singular.",
+exemplo:"Qual de nós sabe? Alguns de nós sabemos ou sabem. Fui eu que escrevi. Fui eu quem escreveu.",
+resumo:"Identifique o pronome e seu antecedente.",
+escrita:"Complete: Fomos nós que (organizar) a festa. Qual de nós (fazer) o trabalho?"
+},
+{
+titulo:"Concordância com a partícula se",
+teoria:"Quando se é pronome apassivador, o verbo concorda com o sujeito paciente. Quando é índice de indeterminação do sujeito, o verbo fica na terceira pessoa do singular.",
+exemplo:"Vendem-se casas = casas são vendidas. Precisa-se de funcionários: sujeito indeterminado.",
+resumo:"Teste a transformação para a voz passiva.",
+escrita:"Corrija e explique: Vende-se terrenos. Precisam-se de trabalhadores."
+},
+{
+titulo:"Sujeito composto",
+teoria:"Com sujeito composto ligado por e, antes do verbo, normalmente emprega-se o plural. Quando o verbo vem antes, pode concordar com o núcleo mais próximo ou com todos. Com ou, nem e com, observe o sentido da construção.",
+exemplo:"Pedro e Ana chegaram. Chegou Pedro e Ana ou Chegaram Pedro e Ana. Pedro ou Ana ocupará a única vaga. Pedro e eu estudamos.",
+resumo:"Observe a posição do verbo, as pessoas gramaticais e o sentido da ligação.",
+escrita:"Complete: Eu e meus colegas (participar). João ou Maria (ocupar) a única vaga."
+},
+{
+titulo:"Concordância com o verbo ser",
+teoria:"O verbo ser possui regras especiais. Em indicações de horas e distâncias, concorda com a expressão numérica. Quando uma quantidade é avaliada como muito, pouco ou suficiente, emprega-se o singular.",
+exemplo:"São três horas. É uma hora. Duzentos reais é muito. Hoje é dia dez. Em construções com pronome pessoal, este pode determinar a concordância: O responsável sou eu.",
+resumo:"Observe se a frase indica horário, data, distância, quantidade ou identificação.",
+escrita:"Corrija: Agora é quatro horas. Cem reais são pouco para a viagem."
+},
+{
+titulo:"Verbos impessoais",
+teoria:"Haver, no sentido de existir ou acontecer, e fazer, indicando tempo decorrido, são impessoais e ficam no singular. Verbos que indicam fenômenos naturais, em sentido literal, também são normalmente impessoais.",
+exemplo:"Havia muitos alunos. Houve acidentes. Faz dois anos. Choveu muito. Existiam dificuldades.",
+resumo:"Haver impessoal não vai ao plural. Existir concorda com o sujeito.",
+escrita:"Corrija e explique: Houveram problemas. Fazem três meses que estudo aqui."
+},
+{
+titulo:"Infinitivo, silepse e variação linguística",
+teoria:"Como orientação inicial, o capítulo associa o infinitivo não flexionado à manutenção do sujeito e o flexionado à presença de outro sujeito. A silepse é uma concordância com o sentido. A variação linguística deve ser compreendida conforme o contexto de comunicação.",
+exemplo:"Os alunos estudam para aprender. A professora pediu aos alunos para estudarem. Os brasileiros precisamos preservar a natureza: silepse de pessoa.",
+resumo:"Observe os sujeitos, o sentido e a situação comunicativa.",
+escrita:"Explique a silepse em Os brasileiros precisamos melhorar a educação. Reescreva Nós quer estudar na norma-padrão."
+}
+];
+
+function inicio(){
+mostrar(`
+<div class="card">
+<h2>Vamos aprender concordância verbal!</h2>
+<p>Estude uma aula por vez. Leia os exemplos, responda às atividades e faça o simulado somente depois de revisar o conteúdo.</p>
+<p>${dados.aulas.length} de ${licoes.length} aulas concluídas</p>
+<div class="bar"><span style="width:${dados.aulas.length/licoes.length*100}%"></span></div>
+</div>
+<div class="grid">
+${[
+["📖 Aprenda","aulas()","Nove aulas de teoria e exemplos."],
+["🃏 Cartões didáticos","cartoes()","Revise as principais regras."],
+["✏️ Pratique","praticar()","Receba correção imediata."],
+["📓 Atividades no caderno","caderno()","Prepare-se para a prova escrita."],
+["📋 Simulado","simulado()","20 questões valendo 10 pontos."],
+["📈 Desempenho","desempenho()","Acompanhe suas notas."]
+].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[2]}</p><button onclick="${x[1]}">Acessar</button></div>`).join("")}
+</div>`);
+}
+
+function aulas(){
+mostrar(`<h2>Aulas de concordância verbal</h2>
+${licoes.map((l,i)=>`<div class="card">
+<h3>${i+1}. ${l.titulo}</h3>
+<p>${dados.aulas.includes(i)?"✓ Concluída":"A estudar"}</p>
+<button onclick="aula(${i})">Estudar</button></div>`).join("")}`);
+}
+
+function aula(i){
+const l=licoes[i];
+mostrar(`<div class="card">
+<small>Aula ${i+1} de ${licoes.length}</small>
+<h2>${l.titulo}</h2>
+<h3>Aprenda</h3><p>${l.teoria}</p>
+<h3>Observe o exemplo</h3>
+<div class="example">${l.exemplo}</div>
+<h3>O que você precisa lembrar</h3>
+<p>${l.resumo}</p>
+<h3>Responda no caderno</h3>
+<p>${l.escrita}</p>
+<button onclick="concluir(${i})">Concluir aula</button>
+<button onclick="aulas()">Voltar às aulas</button>
+</div>`);
+}
+function concluir(i){
+if(!dados.aulas.includes(i))dados.aulas.push(i);
+salvar();
+if(i<licoes.length-1)aula(i+1);else inicio();
+}
+
+let cartao=0;
+function cartoes(){
+mostrar(`<div class="card">
+<small>Cartão ${cartao+1} de ${licoes.length}</small>
+<h2>${licoes[cartao].titulo}</h2>
+<p>Você consegue explicar essa regra sem consultar o material?</p>
+<button onclick="document.getElementById('resposta').hidden=false">Revelar resposta</button>
+<div id="resposta" hidden class="example">
+${licoes[cartao].teoria}
+<p>${licoes[cartao].exemplo}</p>
+</div>
+<p><button onclick="cartao=(cartao+1)%licoes.length;cartoes()">Próximo cartão</button></p>
+</div>`);
+}
+
+function caderno(){
+mostrar(`<h2>Atividades escritas</h2>
+<p>Copie as questões no caderno. Responda e justifique cada regra utilizada.</p>
+${licoes.map((l,i)=>`<div class="card"><h3>${i+1}. ${l.titulo}</h3><p>${l.escrita}</p></div>`).join("")}
+<button onclick="window.print()">Imprimir ou salvar em PDF</button>`);
+}
+
+const questoes=[
+["Sujeito simples","A participação dos estudantes nas atividades culturais aumentou. Com qual termo o verbo concorda?",["Estudantes","Participação","Atividades culturais"],1,"Participação é o núcleo do sujeito."],
+["Sujeito simples","A lista de materiais necessários para os experimentos ___ sobre a mesa.",["Estava","Estavam","Estiveram"],0,"O núcleo lista está no singular."],
+["Regra geral","I. O verbo concorda com o sujeito em pessoa e número. II. Concorda sempre com o substantivo mais próximo. III. A posição do sujeito simples não altera a regra geral. Quais estão corretas?",["I e II","II e III","I e III"],2,"A proximidade de um substantivo não determina necessariamente a concordância."],
+["Nomes próprios","I. Os Estados Unidos possuem influência. II. As Filipinas apresenta numerosas ilhas. III. O Amazonas possui biodiversidade. Quantas estão corretas?",["Uma","Duas","Três"],1,"I e III estão corretas. As Filipinas apresentam."],
+["Expressões partitivas","I. A maioria dos estudantes aprovou a proposta. II. A maioria dos estudantes aprovaram a proposta.",["Somente I","Somente II","As duas estão corretas"],2,"A concordância pode ocorrer com maioria ou estudantes."],
+["Porcentagens","40% dos estudantes ___ das atividades, enquanto 20% da comunidade escolar ___ interesse. Siga a orientação do capítulo.",["Participam – demonstra","Participa – demonstram","Participam – demonstram"],0,"Observe os substantivos estudantes e comunidade."],
+["Numerais","I. Mais de um candidato desistiu. II. Cerca de vinte estudantes participou. III. Menos de cinco pessoas compareceram. Qual a sequência V/F?",["V – V – F","V – F – V","F – V – V"],1,"Cerca de vinte estudantes exige participaram."],
+["Pronomes","I. Qual de nós fará a apresentação? II. Alguns de nós participamos. III. Qual de nós sabemos? Quais estão corretas?",["I e II","II e III","I e III"],0,"Qual de nós exige verbo no singular."],
+["Pronomes relativos","Fui eu que ___ os cartazes e fomos nós quem ___ a exposição. Siga a orientação do capítulo.",["Preparou – organizamos","Preparei – organizamos","Preparei – organizou"],2,"Que concorda com o antecedente. O capítulo orienta quem com terceira pessoa do singular."],
+["Partícula se","Uma imobiliária anunciou: ALUGA-SE APARTAMENTOS. Qual a correção adequada?",["Aluga-se apartamentos","Alugam-se apartamentos","Alugam-se apartamento"],1,"Apartamentos é o sujeito paciente."],
+["Partícula se","Por que PRECISA-SE DE FUNCIONÁRIOS está correto?",["Se indica sujeito indeterminado","Funcionários está no singular","Se é pronome apassivador"],0,"Precisar de exige preposição; o sujeito é indeterminado."],
+["Partícula se","I. Vendem-se bicicletas. II. Necessitam-se de profissionais. III. Vive-se bem aqui. IV. Consertam-se aparelhos. Quantas estão corretas?",["Uma","Duas","Três"],2,"I, III e IV estão corretas. O correto em II é Necessita-se."],
+["Sujeito composto","I. O diretor e a professora organizaram a festa. II. Chegou o diretor e a professora. III. Chegaram o diretor e a professora.",["Somente I","Todas estão corretas","Somente I e III"],1,"Antes do sujeito composto, o verbo pode concordar com o núcleo mais próximo ou ficar no plural."],
+["Sujeito composto","Pedro e eu ___ da competição. João ou Carlos ___ a única vaga.",["Participaremos – ocupará","Participarão – ocuparão","Participaremos – ocuparão"],0,"Pedro e eu equivale a nós. A vaga é exclusiva."],
+["Verbo ser","I. Agora são três horas. II. Duzentos reais são muito. III. Hoje é dia 15. Qual a sequência V/F?",["V – V – F","F – V – V","V – F – V"],2,"Quando a quantidade é avaliada como muito, usa-se o singular."],
+["Verbos impessoais","Durante a tempestade, houveram acidentes. Fazem dois dias que as equipes trabalham. Quais formas corrigem as frases?",["Houveram – faz","Houve – faz","Houve – fazem"],1,"Haver e fazer são impessoais nesses sentidos."],
+["Verbos impessoais","I. Havia problemas. II. Existiam dificuldades. III. Haverão reuniões. Quais estão corretas?",["I e II","I e III","II e III"],0,"O correto em III é Haverá reuniões."],
+["Infinitivo","Os estudantes precisam se dedicar para ___. A professora reservou um horário para os alunos ___ dúvidas. Siga a orientação do capítulo.",["Aprenderem – esclarecer","Aprenderem – esclarecerem","Aprender – esclarecerem"],2,"Observe a manutenção ou mudança de sujeito."],
+["Silepse","Os brasileiros precisamos cuidar das florestas. Qual fenômeno explica essa construção?",["Silepse de número","Silepse de pessoa","Sujeito indeterminado"],1,"O falante inclui-se no grupo dos brasileiros."],
+["Variação linguística","Em uma narrativa: Nós quer participar. I. Difere da norma-padrão. II. Pode caracterizar a fala de personagens. III. É obrigatória em redações formais. Quais estão corretas?",["I e II","II e III","Todas"],0,"A linguagem varia conforme o contexto. Em textos formais, observe a norma-padrão."]
+];
+
+const treino=[
+["Sujeito simples","Chegaram os livros novos. Qual é o sujeito?",["Chegaram","Os livros novos","Novos"],1,"O sujeito é os livros novos."],
+["Coletivos","A multidão ___ a apresentação.",["Aplaudiu","Aplaudiram","Aplaudimos"],0,"Multidão é coletivo singular."],
+["Porcentagens","50% dos moradores ___ da reunião.",["Participou","Participamos","Participaram"],2,"Moradores está no plural."],
+["Partícula se","Qual frase está correta?",["Vende-se casas","Vendem-se casas","Vendem-se casa"],1,"Casas é o sujeito paciente."],
+["Sujeito composto","Ana e eu ___ cedo.",["Chegamos","Chegaram","Chegou"],0,"Ana e eu corresponde a nós."],
+["Verbo ser","Agora ___ duas horas.",["É","Foi","São"],2,"O verbo concorda com duas horas."],
+["Verbos impessoais","___ muitos problemas ontem.",["Houveram","Houve","Haviam"],1,"Haver no sentido de acontecer é impessoal."],
+["Verbos impessoais","___ cinco anos que moro aqui.",["Faz","Fazem","Fazemos"],0,"Fazer indicando tempo decorrido fica no singular."],
+["Pronomes","Fui eu que ___ a carta.",["Escreveu","Escreveram","Escrevi"],2,"Que concorda com o antecedente eu."]
+];
+
+let p=0;
+function praticar(){p=0;mostrarTreino()}
+function mostrarTreino(){
+const q=treino[p];
+mostrar(`<div class="card">
+<small>Exercício ${p+1} de ${treino.length}</small>
+<h2>${q[0]}</h2><p>${q[1]}</p>
+${q[2].map((o,i)=>`<button class="option" onclick="corrigir(${i})">${"ABC"[i]}) ${o}</button>`).join("")}
+<div id="feedback"></div>
+</div>`);
+}
+function corrigir(i){
+const q=treino[p];
+document.getElementById("feedback").innerHTML=
+`<div class="${i===q[3]?"good":"bad"}">
+<strong>${i===q[3]?"Resposta correta!":"Resposta incorreta."}</strong>
+<p>Resposta: ${q[2][q[3]]}</p><p>${q[4]}</p></div>
+<p><button onclick="proximoTreino()">Continuar</button></p>`;
+document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+}
+function proximoTreino(){
+p++;
+if(p<treino.length)mostrarTreino();
+else mostrar(`<div class="card"><h2>Prática concluída!</h2><p>Revise os assuntos em que teve dificuldade.</p><button onclick="simulado()">Fazer simulado</button></div>`);
+}
+
+let atual=0,respostas={},marcadas=[];
+function simulado(){
+mostrar(`<div class="card">
+<h2>Simulado de recuperação</h2>
+<p>20 questões • 3 alternativas • 10 pontos</p>
+<p>Tempo sugerido: 50 minutos. Não consulte o material durante a avaliação.</p>
+<button onclick="comecar()">Iniciar prova</button>
+</div>`);
+}
+function comecar(){
+atual=0;respostas={};marcadas=[];
+questao();
+}
+function questao(){
+const q=questoes[atual];
+const n=Object.keys(respostas).length;
+mostrar(`<div class="card">
+<p>Questão ${atual+1} de 20 • ${n} respondidas</p>
+<div class="bar"><span style="width:${n*5}%"></span></div>
+<p>${questoes.map((x,i)=>`<button style="margin:3px;padding:8px;background:${i===atual?"#3265a8":respostas[i]!==undefined?"#21865a":"#64748b"}" onclick="ir(${i})">${i+1}${marcadas.includes(i)?"⚑":""}</button>`).join("")}</p>
+<h3>${q[1]}</h3>
+${q[2].map((o,i)=>`<button class="option ${respostas[atual]===i?"selected":""}" onclick="responder(${i})">${"ABC"[i]}) ${o}</button>`).join("")}
+<p><label><input type="checkbox" ${marcadas.includes(atual)?"checked":""} onchange="marcar(this.checked)"> Marcar para revisão</label></p>
+<button onclick="ir(${atual-1})" ${atual===0?"disabled":""}>Anterior</button>
+<button onclick="ir(${atual+1})" ${atual===19?"disabled":""}>Próxima</button>
+<p><button onclick="resultado()" ${n!==20?"disabled":""}>Entregar prova</button></p>
+<small>Responda todas as questões antes de entregar.</small>
+</div>`);
+}
+function ir(i){if(i>=0&&i<20){atual=i;questao()}}
+function responder(i){respostas[atual]=i;questao()}
+function marcar(v){
+marcadas=marcadas.filter(x=>x!==atual);
+if(v)marcadas.push(atual);
+questao();
+}
+function resultado(){
+if(Object.keys(respostas).length!==20)return;
+const acertos=questoes.filter((q,i)=>respostas[i]===q[3]).length;
+const nota=acertos/2;
+dados.notas.push({nota:nota,data:new Date().toLocaleDateString("pt-BR")});
+salvar();
+mostrar(`<div class="card">
+<h2>Resultado do simulado</h2>
+<h1>Nota: ${nota.toFixed(1).replace(".",",")} / 10</h1>
+<p>Acertos: ${acertos} de 20</p>
+<p>Erros: ${20-acertos}</p>
+<div class="bar"><span style="width:${acertos*5}%"></span></div>
+<p><button onclick="copiarResultado(${nota},${acertos})">Copiar resultado</button></p>
+<button onclick="simulado()">Refazer prova</button>
+</div>
+<h2>Gabarito comentado</h2>
+${questoes.map((q,i)=>`<div class="card">
+<h3>Questão ${i+1} — ${q[0]}</h3>
+<p>${q[1]}</p>
+<div class="${respostas[i]===q[3]?"good":"bad"}">Sua resposta: ${q[2][respostas[i]]}</div>
+<p><strong>Resposta correta:</strong> ${q[2][q[3]]}</p>
+<p><strong>Explicação:</strong> ${q[4]}</p>
+</div>`).join("")}`);
+}
+async function copiarResultado(n,a){
+const texto="Estuda+ | Concordância verbal\nNota: "+n+"/10\nAcertos: "+a+"/20";
+try{await navigator.clipboard.writeText(texto);alert("Resultado copiado!")}
+catch(e){prompt("Copie o resultado:",texto)}
+}
+function desempenho(){
+mostrar(`<div class="card">
+<h2>Meu desempenho</h2>
+<p>Aulas concluídas: ${dados.aulas.length}/${licoes.length}</p>
+<div class="bar"><span style="width:${dados.aulas.length/licoes.length*100}%"></span></div>
+<p>Simulados realizados: ${dados.notas.length}</p>
+<h3>Histórico de notas</h3>
+${dados.notas.length?dados.notas.map(n=>`<p>${n.data} — Nota ${n.nota.toFixed(1).replace(".",",")}</p>`).join(""):"Nenhuma avaliação realizada."}
+<small>O progresso é registrado neste navegador.</small>
+</div>`);
+}
+inicio();
+</script>
+</body>
+</html>
