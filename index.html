@@ -267,7 +267,7 @@ function disciplina(id) {
     <p>${d.recuperacao?"Curso de recuperação escolar":"Estudos complementares"}</p>
     ${d.capitulos.length ? d.capitulos.map((c,i)=>`
       <article class="capitulo">
-<span class="etiqueta ${id === 'portugues' && i < 3 ? '' : 'pendente'}" style="${id === 'portugues' && i < 3 ? 'background:#e1f1e8;color:#21865a;' : ''}">${id === 'portugues' && i < 3 ? 'Disponível para estudo' : 'Em preparação'}</span>
+<span class="etiqueta ${(id === 'portugues' && i < 3) || (id === 'biologia' && i === 0) ? '' : 'pendente'}" style="${(id === 'portugues' && i < 3) || (id === 'biologia' && i === 0) ? 'background:#e1f1e8;color:#21865a;' : ''}">${(id === 'portugues' && i < 3) || (id === 'biologia' && i === 0) ? 'Disponível para estudo' : 'Em preparação'}</span>
         <h3>Capítulo ${i+1} — ${c}</h3>
         <button onclick="capitulo('${id}',${i})">
           Acessar capítulo
@@ -276,7 +276,7 @@ function disciplina(id) {
     `).join(""):`<div class="aviso">Os conteúdos desta disciplina serão incluídos posteriormente.</div>`}
   `);
 }
-function capitulo(id,i) {
+  function capitulo(id,i) {
   if (id === "portugues" && i === 0) {
     window.location.href = "portugues/concordancia-verbal.html";
     return;
@@ -291,8 +291,12 @@ function capitulo(id,i) {
     window.location.href = "portugues/figuras-de-linguagem.html";
     return;
   }
-  const d = disciplinas[id];
-  mostrar(`
+  if (id === "biologia" && i === 0) {
+  window.location.href = "biologia/teorias-evolucionistas.html";
+  return;
+}
+const d = disciplinas[id];
+mostrar(``
     <button onclick="disciplina('${id}')">← Voltar</button>
     <h2>${d.icone} ${d.nome}</h2>
     <h3>${d.capitulos[i]}</h3>
