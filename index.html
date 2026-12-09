@@ -282,6 +282,11 @@ function capitulo(id,i) {
     window.location.href = "portugues/concordancia-verbal.html";
     return;
   }
+
+  if (id === "portugues" && i === 1) {
+    window.location.href = "portugues/verbos-usos-e-efeitos.html";
+    return;
+  }
   const d = disciplinas[id];
   mostrar(`
     <button onclick="disciplina('${id}')">← Voltar</button>
