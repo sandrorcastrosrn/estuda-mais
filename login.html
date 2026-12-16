@@ -10,19 +10,15 @@
 </head>
 <body>
 <header><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5zM6 12v5c4 3 8 3 12 0v-5M22 10v6"/></svg><h1>Estuda+</h1><p>Portal de Aprendizagem</p></header>
-<main><article aria-labelledby="heading"><h2 id="heading">Bem-vindo ao Estuda+</h2><p class="intro">Seu futuro começa com o conhecimento.</p><p class="dev">Ambiente de desenvolvimento 3.0 — teste visual. Não utilize credenciais reais.</p>
-<form id="login">
-<label for="email">E-mail</label><input id="email" type="email" placeholder="Digite seu e-mail" autocomplete="off" required>
+<main><article aria-labelledby="heading"><h2 id="heading">Bem-vindo ao Estuda+</h2><p class="intro">Seu futuro começa com o conhecimento.</p><p class="dev">Ambiente de desenvolvimento 3.0 — teste de autenticação. Utilize apenas contas fictícias autorizadas.</p>
+<form id="login" method="post">
+<label for="email">E-mail</label><input id="email" type="email" placeholder="Digite seu e-mail" autocomplete="username" required>
 <label for="password">Senha</label><div class="password"><input id="password" type="password" placeholder="Digite sua senha" autocomplete="off" required><button id="toggle" type="button" aria-controls="password" aria-pressed="false">Mostrar</button></div>
 <button class="submit" type="submit">Entrar na plataforma</button>
 <button class="recover" id="recover" type="button">Esqueci minha senha</button>
 <p id="status" class="status" role="status" aria-live="polite"></p>
-</form><p class="security">A autenticação segura será integrada na próxima etapa.</p></article></main>
+</form><p class="security">Autenticação de teste. O acesso ao portal ainda não está habilitado.</p></article></main>
 <footer>Estuda+ 3.0 • Educação, dedicação e futuro</footer>
-<script>
-'use strict';
-const form=document.getElementById('login'),password=document.getElementById('password'),toggle=document.getElementById('toggle'),status=document.getElementById('status');
-toggle.addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';toggle.textContent=visible?'Ocultar':'Mostrar';toggle.setAttribute('aria-pressed',String(visible));});
-form.addEventListener('submit',event=>{event.preventDefault();password.value='';password.type='password';toggle.textContent='Mostrar';toggle.setAttribute('aria-pressed','false');status.textContent='Campos validados. A autenticação real será habilitada na etapa 9.3.4. Nenhum dado foi enviado.';});
-document.getElementById('recover').addEventListener('click',()=>{status.textContent='A recuperação de senha será disponibilizada em uma etapa posterior.';});
-</script></body></html>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="auth.js"></script></body></html>
