@@ -22,8 +22,25 @@
  const {data,error}=await client.auth.signInWithPassword(credentials);
  if(error){message(explain(error));return;}
  if(!data?.session){message('Autenticação incompleta. Procure o administrador.');return;}
+ let outcome='Acesso bloqueado: não foi possível verificar o perfil autorizado.';
+ try {
+ const uid=data.user?.id;
+ if(uid){
+ const {data:profile,error:profileError}=await client.from('perfis').select('id,tipo').eq('id',uid).maybeSingle();
+ if(!profileError){
+ if(!profile)outcome='Acesso bloqueado: conta autenticada sem perfil cadastrado.';
+ else if(profile.id===uid && ['estudante','responsavel'].includes(profile.tipo))outcome='Perfil identificado: '+(profile.tipo==='estudante'?'Estudante':'Responsável')+'. Acesso ao portal ainda desabilitado.';
+ else outcome='Acesso bloqueado: perfil não autorizado.';
+ }
+ }
+ }catch(e){outcome='Acesso bloqueado: falha na consulta do perfil.';}
+ finally{
+ try{
  const result=await client.auth.signOut({scope:'local'});
- message(result.error?'Credenciais aceitas, mas não foi possível confirmar a revogação da sessão de teste. Feche a página.':'Credenciais aceitas pelo Supabase. Sessão de teste encerrada. O acesso ao portal será habilitado após a validação dos perfis.');
+ if(result.error)throw result.error;
+ message(outcome+' Sessão de teste encerrada.');
+ }catch(e){submit.disabled=true;client=null;message(outcome+' Não foi possível confirmar o encerramento da sessão. Feche ou recarregue a página.');}
+ }
  }catch(e){message(explain(e));}
  finally{credentials.password='';busy=false;submit.disabled=false;submit.textContent='Entrar na plataforma';form.removeAttribute('aria-busy');}
  });
