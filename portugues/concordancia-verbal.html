@@ -7,4 +7,37 @@ function flash(){let c=C[ci], phrase=c[3]?c[2].replace(c[3],`<mark>${c[3]}</mark
 function moveCard(n){ci+=n;revealed=false;flash()}function markCard(v){S.cards[ci]=v;save();if(ci<C.length-1)moveCard(1);else flash()}function reviewCards(){let n=C.findIndex((_,i)=>S.cards[i]!==true);if(n<0){show('<article><h2>Todos os cartões dominados!</h2><button onclick="go(3)">Praticar</button></article>');return}ci=n;revealed=false;flash()}
 function visuals(i){return `<div class="visual"><h3>Observe os exemplos</h3><p class="legend"><span class="context">Contexto da frase</span> <span class="verb">Verbo em análise</span> <span class="subject">Núcleo ou termo de referência</span></p>${visual[i].map(v=>`<div class="example"><div class="phrase">${v[0]} <span class="verb">${v[1]}</span> ${v[2]}</div><div class="meaning">↓ ${v[3]}</div></div>`).join('')}${i===99?'<div class="diagram"><span class="aux">estão<br><small>Auxiliar</small></span> + <span class="verb">estudando<br><small>Principal</small></span></div><p class="meaning">↓ Locução verbal: estão estudando</p>':''}${i===99?'<div class="timeline"><span>Passado<br>estudei</span><span>Presente<br>estudo</span><span>Futuro<br>estudarei</span></div>':''}</div>`}
 
-go(0);</script><footer>Estuda+ • Base didática: Geekie One, capítulo 11. Exemplos e questões autorais.</footer></html>
+go(0);
+
+/* Estuda+ — atalhos de teclado, sem alterar respostas ou histórico existentes. */
+(function(){
+ const root=app;
+ const hint=document.createElement('p');
+ hint.textContent='Teclado: ← anterior · → próximo · A/B/C alternativas · Espaço revela cartões · Tab/Enter controles.';
+ hint.style.cssText='font-size:.9rem;padding:.6rem;margin:.5rem 0';
+ root.before(hint);
+ let activeQuestion=0, lastFirst=null;
+ document.addEventListener('keydown',function(e){
+  if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||e.target.isContentEditable||e.target.closest('textarea,select,input:not([type="radio"]),[role="textbox"],[contenteditable="true"]'))return;
+  const key=e.key, dir=key==='ArrowLeft'?-1:key==='ArrowRight'?1:0;
+  const groups=Array.from(root.querySelectorAll('article')).filter(a=>a.querySelector('input[type="radio"]'));
+  if(groups[0]!==lastFirst){activeQuestion=0;lastFirst=groups[0]}
+  if(groups.length){
+   const focused=groups.findIndex(a=>a.contains(e.target));
+   if(focused>=0)activeQuestion=focused;
+   if(dir){e.preventDefault();activeQuestion=Math.max(0,Math.min(groups.length-1,activeQuestion+dir));const g=groups[activeQuestion];g.scrollIntoView({block:'center'});(g.querySelector('input:checked')||g.querySelector('input')).focus({preventScroll:true});return}
+   const k='ABC'.indexOf(key.toUpperCase());
+   if(key.length===1&&k>=0){const r=groups[activeQuestion].querySelectorAll('input[type="radio"]')[k];if(r){e.preventDefault();r.click();r.focus({preventScroll:true})}return}
+  }
+  const buttons=Array.from(root.querySelectorAll('button')).filter(b=>!b.disabled);
+  if(dir){const b=buttons.find(b=>dir<0?/^Anterior$/i.test(b.textContent.trim()):/^Próxim[oa]$/i.test(b.textContent.trim()));if(b){e.preventDefault();b.click()}return}
+  if(key===' '&&!e.target.closest('button,summary,a,input')){
+   const b=buttons.find(b=>/^(Revelar|Ocultar) resposta$/i.test(b.textContent.trim()));
+   const d=Array.from(root.querySelectorAll('details')).find(d=>d.querySelector('summary')?.textContent.trim()==='Revelar resposta');
+   if(b||d){e.preventDefault();if(b)b.click();else d.open=!d.open}return
+  }
+  const k='ABC'.indexOf(key.toUpperCase());
+  if(key.length===1&&k>=0){const opts=buttons.filter(b=>b.classList.contains('option'));if(opts[k]){e.preventDefault();opts[k].click()}}
+ });
+})();
+</script><footer>Estuda+ • Base didática: Geekie One, capítulo 11. Exemplos e questões autorais.</footer></html>
