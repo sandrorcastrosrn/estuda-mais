@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estuda+ 3.0 | Sessão de teste</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,Arial,sans-serif;color:#163650;background:#f1f5f9;min-height:100vh}header{text-align:center;background:linear-gradient(115deg,#87CEEB,#C1E8FA);padding:24px 16px}header h1{font-size:32px;margin:4px 0}header p{margin:0}main{padding:28px 16px}article{max-width:420px;margin:auto;background:white;border:1px solid #d6e1ea;border-radius:16px;padding:26px;box-shadow:0 6px 24px #16365012}h2{text-align:center;font-size:24px;margin:0 0 8px}.intro{text-align:center;color:#526578;margin:0 0 24px}label{display:block;font-weight:700;margin:16px 0 7px}input,button{font:inherit;min-height:46px;border-radius:8px}input{width:100%;border:1px solid #8298aa;padding:10px 12px;color:#163650;background:white;min-width:0}button{cursor:pointer;font-weight:700;color:#163650;border:1px solid #3265a8;background:#87CEEB;padding:10px 14px}.password{display:flex;gap:8px;align-items:center}.password button{background:#f1f5f9;flex-shrink:0;font-size:14px}.submit{width:100%;margin-top:22px}.recover{display:block;margin:12px auto 0;background:transparent;border:0;color:#285e96;text-decoration:underline}.status{font-size:14px;line-height:1.5;overflow-wrap:anywhere}.status:empty{display:none}.security{border-top:1px solid #d6e1ea;padding-top:16px;text-align:center;font-size:13px;color:#526578}footer{text-align:center;padding:0 16px 24px;color:#526578;font-size:13px}.dev{font-size:13px;text-align:center;background:#eef6fc;padding:10px;border-radius:8px;margin-bottom:16px}button:focus-visible,input:focus-visible{outline:3px solid #B45309;outline-offset:2px}@media(max-width:400px){article{padding:18px}header{padding:18px 12px}main{padding:18px 12px}}
+</style>
+</head>
+<body>
+<header><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5zM6 12v5c4 3 8 3 12 0v-5M22 10v6"/></svg><h1>Estuda+</h1><p>Portal de Aprendizagem</p></header>
+<main><article><h2>Ambiente protegido de teste</h2><p class="dev">Estuda+ 3.0 — sem acesso aos dados de aprendizagem.</p><p id="status" role="status">Verificando sessão...</p><section id="protected" hidden><p>Perfil identificado: <strong id="role"></strong></p><p>Você está autenticado nesta aba.</p></section><button id="out" class="submit" type="button">Sair</button></article></main>
+<footer>Estuda+ 3.0 • Educação, dedicação e futuro</footer>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="session.js"></script><script src="sessao-teste.js"></script></body></html>
