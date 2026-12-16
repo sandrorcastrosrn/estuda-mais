@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estuda+ 3.0 — Teste de conexão</title>
+<style>body{font:17px system-ui;color:#163650;margin:0;background:#f5f9fc}header{background:#87ceeb;padding:24px;font-weight:bold}main{max-width:720px;margin:auto;padding:24px}button{background:#87ceeb;color:#163650;border:1px solid #3265a8;border-radius:8px;padding:14px;font:inherit;font-weight:bold}pre{white-space:pre-wrap;background:white;padding:16px;border:1px solid #ccdce8;border-radius:8px}</style>
+<header>Estuda+ 3.0 — Ambiente de desenvolvimento</header><main><h1>Teste de conexão</h1><p>Consulta anônima, sem inserir ou modificar dados. Não informe senhas.</p><button id="run">Testar conexão e proteção</button><pre id="out" role="status" aria-live="polite">Aguardando teste.</pre></main>
+<script src="supabase-config.js"></script><script>
+document.getElementById('run').onclick=async function(){
+ const out=document.getElementById('out');this.disabled=true;out.textContent='Testando...';
+ const c=window.EstudaSupabase;
+ try{
+ const h={apikey:c.publishableKey};
+ const a=await fetch(c.url+'/auth/v1/settings',{headers:h,cache:'no-store'});
+ let lines=['Serviço de autenticação: HTTP '+a.status+(a.ok?' — acessível':' — verificar configuração')];
+ for(const t of ['perfis','vinculos','progresso','tentativas','respostas','caderno_erros','preferencias']){
+ const res=await fetch(c.url+'/rest/v1/'+t+'?select=*&limit=0',{headers:h,cache:'no-store'});
+ const body=await res.json().catch(()=>({}));
+ lines.push(t+': HTTP '+res.status+' — '+((res.status===401||res.status===403)&&body.code==='42501'?'permissão negada': 'resultado inconclusivo; verificar'));
+ out.textContent=lines.join('\n');
+ }
+ }catch(e){out.textContent='Falha de comunicação: '+e.message;}finally{this.disabled=false;}
+};
+</script></html>
