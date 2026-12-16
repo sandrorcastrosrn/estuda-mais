@@ -128,6 +128,24 @@ footer {
   border-radius: 10px;
   line-height: 1.6;
 }
+
+/* Estuda+ 7.2 — identidade visual aprovada */
+:root{--ceu:#87CEEB;--texto-estuda:#163650}
+header{background:var(--ceu);color:var(--texto-estuda);font-weight:700}
+header a,header h1,header p,header strong{color:var(--texto-estuda);font-weight:700}
+h1,h2,h3{font-weight:700}
+main h1,main h2,main h3{color:var(--texto-estuda)}
+button,a.btn{font-weight:700}
+button:not(.option):not(.op):not(.alt):not(.green):not(.active):not([style*="background"]):not(.good):not(.bad),a.btn{background:var(--ceu);color:var(--texto-estuda)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #B45309;outline-offset:2px}
+button:disabled{cursor:default}
+progress{accent-color:#21865A}
+.option,.op,.alt,label:has(input[type="radio"]){font-weight:400}
+label:has(input[type="radio"]:checked){background:#E8F4FD;outline:2px solid #2563EB}
+#teste .topo{background:var(--ceu)!important;color:var(--texto-estuda)!important;font-weight:700}
+#lp25 .alt[aria-pressed="true"],#teste .op[aria-pressed="true"]{background:#E8F4FD;border-color:#2563EB}
+#lp25 h3,#teste h3{color:var(--texto-estuda);font-weight:700}
+@media(max-width:600px){main{padding:12px}button,a.btn{max-width:100%;overflow-wrap:anywhere}header{padding:18px}}
 </style>
 </head>
 <body>
