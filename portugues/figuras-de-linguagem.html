@@ -87,6 +87,7 @@ function result(){const ac=bank.filter((q,i)=>p.a[i]===q.k).length;show('<articl
 window.S73={entry,start,go:goTo,mark,check,end,result,map:v=>{if(p){p.map=v;persist()}},flag:()=>{p.flags[p.i]=!p.flags[p.i];persist();render()},restart:()=>{if(confirm('Descartar tentativa em andamento?')){p=null;persist();entry()}}};
 if(bio)sim=entry;else exam=entry;
 if(location.hash==='#simulado')go(bio?4:5);
+if(location.hash==='#revisao'){if(bio)go(5);else review();}
 document.addEventListener('keydown',e=>{if(!root.querySelector('#s73')||e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||e.target.isContentEditable||e.target.closest('input,textarea,select,[role="textbox"]'))return;const k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();goTo(p.i+(k==='ArrowLeft'?-1:1))}else if(k.length===1&&'ABC'.includes(k.toUpperCase())){e.preventDefault();e.stopImmediatePropagation();mark('ABC'.indexOf(k.toUpperCase()))}else if(k==='Enter'&&p.study&&!e.target.closest('button,summary,a')){e.preventDefault();e.stopImmediatePropagation();check()}},true);
 setInterval(()=>{const el=root.querySelector('#s73clock');if(el&&p&&!p.done){if(time()===0)end(true);else el.textContent=clock()}},1000);
 })();
