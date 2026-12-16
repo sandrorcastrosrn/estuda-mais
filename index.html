@@ -362,6 +362,7 @@ function biblioteca() {
   `);
 }
 
+function simChapterLink(id,i){return ({portugues:['portugues/concordancia-verbal.html','portugues/verbos-usos-e-efeitos.html','portugues/figuras-de-linguagem.html'],biologia:['biologia/teorias-evolucionistas.html']}[id]||[])[i]}
 function simulados() {
   mostrar(`
     <button onclick="inicio()">← Início</button>
@@ -372,9 +373,8 @@ function simulados() {
       ${d.capitulos.map((c,i)=>`
         <article class="capitulo">
           <h3>${c}</h3>
-          <p>20 questões • 3 alternativas • 50 minutos</p>
-          <span class="etiqueta pendente">Em preparação</span>
-          <p><button onclick="ambiente('${id}',${i},8)">Acessar simulado</button></p>
+          <p>20 questões • 3 alternativas • tempo opcional</p>
+          ${simChapterLink(id,i)?'<span class="etiqueta">Disponível</span><p><a href="'+simChapterLink(id,i)+'#simulado">Acessar simulado</a></p>':'<span class="etiqueta pendente">Em preparação</span>'}
         </article>
       `).join("")}
     `).join("")}
@@ -484,14 +484,15 @@ try{lp=JSON.parse(localStorage.getItem(lpKey))||lp}catch{lpOk=false}
 function lpSave(){try{localStorage.setItem(lpKey,JSON.stringify(lp))}catch{lpOk=false}}
 function lpCard(){
 const p=lp.p
-return `<article class="capitulo" style="border-left:6px solid #137555"><b style="color:#137555">PORTUGUÊS • 9º ANO</b><h2>Revisão para terça-feira</h2><p>25 questões · A, B ou C · Sem limite de tempo</p><p>${lpTemas.join(' · ')}</p>
+return `<article class="capitulo" style="border-left:6px solid #137555"><b style="color:#137555">PORTUGUÊS • 9º ANO</b><h2>Revisão geral de Português</h2><p>25 questões · A, B ou C · Sem limite de tempo</p><p>${lpTemas.join(' · ')}</p>
 ${p&&!p.f?`<button onclick="lpGo()">Continuar ${p.m?'estudo':'prova'} · ${p.a.filter(x=>x!=null).length}/25</button> <button onclick="lpNew(!lp.p.m)">Trocar de modo</button>`:`<p>No estudo, confira a explicação depois de responder. Na prova, veja o gabarito após a entrega.</p><button style="background:#137555" onclick="lpNew(true)">Estudar</button> <button onclick="lpNew(false)">Fazer prova</button> ${p?'<button onclick="lpResult()">Última correção</button>':''}`}
 <p>← Anterior · → Próxima · A, B ou C para responder</p>${lpOk?'':'Progresso temporário. Mantenha esta aba aberta.'}</article>`
 }
 function lpNew(m){
  if(lp.p&&!confirm('Começar outra tentativa? As respostas atuais serão substituídas. As notas concluídas ficam no histórico.'))return
- lp.p={m,i:0,a:Array(25).fill(null),locked:[],f:false};lpGo(0)
+ lp.p={m,i:0,a:Array(25).fill(null),locked:[],flags:{},f:false};lpGo(0)
 }
+function lpFlag(){const p=lp.p;if(p.f)return;p.flags=p.flags||{};p.flags[p.i]=!p.flags[p.i];lpSave();lpGo(p.i,true)}
 function lpMark(k){
  const p=lp.p;if(p.f||p.locked[p.i])return
  p.a[p.i]=k;lpSave();lpGo(p.i,true)
@@ -506,7 +507,7 @@ function lpEnd(){
  p.f=true;const score=lpScore(p);lp.h.unshift({score,total:score.reduce((a,b)=>a+b[0],0),m:p.m,date:new Date().toLocaleString('pt-BR')});lpSave();lpResult()
 }
 function lpHistory(){
- return lp.h.length?'<h3>Português · Revisão para terça-feira</h3>'+lp.h.map(h=>`<article class="capitulo">${h.date} · ${h.m?'Estudo':'Prova'} · <b>${h.total}/25</b> · Nota ${(h.total*.4).toFixed(1).replace('.',',')}</article>`).join(''):''
+ return lp.h.length?'<h3>Português · Revisão geral de Português</h3>'+lp.h.map(h=>`<article class="capitulo">${h.date} · ${h.m?'Estudo':'Prova'} · <b>${h.total}/25</b> · Nota ${(h.total*.4).toFixed(1).replace('.',',')}</article>`).join(''):''
 }
 function lpResult(){
  const h=lp.h[0],p=lp.p
@@ -518,7 +519,7 @@ function lpMap(){
  const p=lp.p
  return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:5px">'+lpBank.map((q,i)=>{
  const show=p.f||p.locked[i],a=p.a[i],ok=a===q.k
- return `<button style="padding:12px 0;background:${a==null?'#e4eef6;color:#163856':show?ok?'#126447':'#963b21':'#255581'}" onclick="lpGo(${i})">${i+1} ${a==null?'–':show?ok?'✓':'×':L[a]}</button>`
+ return `<button style="padding:12px 0;background:${a==null?'#e4eef6;color:#163856':show?ok?'#126447':'#963b21':'#255581'}" onclick="lpGo(${i})">${i+1} ${a==null?'–':show?ok?'✓':'×':L[a]}${p.flags?.[i]?' ★':''}</button>`
  }).join('')+'</div>'
 }
 function lpGo(i=lp.p.i,stay=false){
@@ -534,9 +535,9 @@ function lpGo(i=lp.p.i,stay=false){
  <h3>${q.title}</h3>${media}<h3>${q.ask}</h3>
  ${q.opts.map(([a],j)=>`<button class="alt" aria-pressed="${v===j}" onclick="lpMark(${j})" ${show?'disabled':''}><b>${L[j]})</b> ${a}${v===j?' · Sua escolha':''}</button>`).join('')}
  ${show?`<article id="lpHelp"><b>${v==null?'Em branco':v===q.k?'Você acertou':'Vamos rever'} · ${lpTemas[q.t]}</b><h3>1. ${q.pista}</h3><p>2. ${q.passo}</p><p><b>3. Resposta ${L[q.k]}) ${q.opts[q.k][0]}</b></p>${q.opts.map((o,j)=>j===q.k?'':`<p><b>Por que descartar ${L[j]}?</b> ${o[1]}</p>`).join('')}</article>`:`<div class="acoes">${p.m?'<button style="background:#11694d" onclick="lpCheck()" '+(v==null?'disabled':'')+'>Conferir e ver explicação</button>':''}<button onclick="lpMark(null)">Limpar</button></div>`}
- <div class="acoes">${i?'<button onclick="lpGo('+(i-1)+')">← Anterior</button>':''}${i<24?'<button onclick="lpGo('+(i+1)+')">Próxima →</button>':''}
+ <div class="acoes">${!p.f?`<button onclick="lpFlag()">${p.flags?.[i]?'★ Marcada':'☆ Revisar depois'}</button>`:''}</div><div class="acoes">${i?'<button onclick="lpGo('+(i-1)+')">← Anterior</button>':''}${i<24?'<button onclick="lpGo('+(i+1)+')">Próxima →</button>':''}
  <button onclick="${p.f?'lpResult()':'lpEnd()'}">${p.f?'Resultado':'Finalizar'}</button><button onclick="simulados()">Simulados</button></div></section>`)
- if(stay)window.scrollTo(0,y);else document.getElementById('lp25').scrollIntoView()
+ if(stay)window.scrollTo(0,y);else document.getElementById('lp25').scrollIntoView();document.getElementById('lp25').focus({preventScroll:true})
 }
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing||e.target.isContentEditable||e.target.closest('textarea,input,select,[role="textbox"]'))return
