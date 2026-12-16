@@ -146,6 +146,10 @@ label:has(input[type="radio"]:checked){background:#E8F4FD;outline:2px solid #256
 #lp25 .alt[aria-pressed="true"],#teste .op[aria-pressed="true"]{background:#E8F4FD;border-color:#2563EB}
 #lp25 h3,#teste h3{color:var(--texto-estuda);font-weight:700}
 @media(max-width:600px){main{padding:12px}button,a.btn{max-width:100%;overflow-wrap:anywhere}header{padding:18px}}
+/* Refinamento visual — degradês e contraste */
+header{background:linear-gradient(115deg,#87CEEB 0%,#C1E8FA 100%);color:#163650}
+.hero{background:linear-gradient(115deg,#163650 0%,#285E96 100%);color:#FFFFFF}
+main .hero h2,.hero p{color:#FFFFFF}
 </style>
 </head>
 <body>
@@ -530,10 +534,6 @@ function lpGo(i=lp.p.i,stay=false){
  mostrar(`<section id="lp25" tabindex="-1"><style>
  #lp25{max-width:850px;margin:auto;line-height:1.55;outline:none}#lp25 .quadros{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#lp25 .quadro{background:linear-gradient(#fcdfab 80%,#e8b774 80%);border:2px solid #1d3348;padding:9px;border-radius:9px;display:flex;flex-direction:column}#lp25 .quadro:nth-child(2){background:linear-gradient(#bde7eb 80%,#8dbfc7 80%)}#lp25 .quadro:last-child{background:linear-gradient(#e1daf8 80%,#bcb0df 80%)}#lp25 .fala{border:2px solid #203446;border-radius:18px;background:white;padding:10px;position:relative;font-weight:bold;margin:0 0 20px}#lp25 .fala:after{content:'';position:absolute;left:30%;bottom:-11px;background:white;border:solid #203446;border-width:0 2px 2px 0;transform:skew(-25deg) rotate(45deg);width:17px;height:17px}#lp25 .cena{margin-top:auto;text-align:center;font-size:clamp(38px,4vw,61px)}#lp25 .texto{white-space:pre-line;font:1.2rem/1.6 Georgia,serif;background:#fff5df;border-left:5px solid #d69433;padding:18px}#lp25 .alt{display:block;width:100%;margin:10px 0;text-align:left;background:white;color:#17365d;border:2px solid #c9d8e8;font-size:17px}#lp25 .alt[aria-pressed=true]{background:#dfedff;border-color:#1b5487}#lp25 button:focus-visible{outline:3px solid #bd5a09}#lp25 button:disabled{cursor:default}#lp25 .acoes{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}#lpHelp{padding:16px;background:white;border-top:5px solid #187456;border-radius:10px}#lp25 summary{cursor:pointer} @media(max-width:610px){#lp25 .quadros{grid-template-columns:1fr}#lp25 .quadro{display:grid;grid-template-columns:18px 1fr}#lp25 .cena{grid-column:2}#lp25 .fala{margin-bottom:8px}#lp25 .acoes button{padding:11px}}
  
-/* Refinamento visual — degradês e contraste */
-header{background:linear-gradient(115deg,#87CEEB 0%,#C1E8FA 100%);color:#163650}
-.hero{background:linear-gradient(115deg,#163650 0%,#285E96 100%);color:#FFFFFF}
-main .hero h2,.hero p{color:#FFFFFF}
 </style><b>Português · ${p.f?'Revisão':p.m?'Estudo':'Prova'} · Questão ${i+1} de 25</b>
  <p>← Anterior · → Próxima · A, B ou C para marcar${p.m&&!p.f?" · Enter para conferir":""}</p>
  <details><summary>Cartão de respostas · ${p.a.filter(x=>x!=null).length} marcadas</summary>${lpMap()}</details>
