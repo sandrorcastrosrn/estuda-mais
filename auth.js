@@ -5,7 +5,7 @@
  function message(s){status.textContent=s;}
  function hide(){password.type='password';toggle.textContent='Mostrar';toggle.setAttribute('aria-pressed','false');}
  toggle.addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';toggle.textContent=visible?'Ocultar':'Mostrar';toggle.setAttribute('aria-pressed',String(visible));});
- document.getElementById('recover').addEventListener('click',()=>message('A recuperação de senha será disponibilizada na etapa 9.3.7.'));
+ document.getElementById('recover').addEventListener('click',()=>message('A recuperação de senha será disponibilizada na etapa 9.3.8.'));
  function explain(e){
  const code=e?.code;
  if(code==='invalid_credentials'||code==='email_not_confirmed'||code==='user_banned')return 'Não foi possível entrar. Confira o e-mail e a senha ou procure o administrador.';
@@ -22,7 +22,7 @@
  const {data,error}=await client.auth.signInWithPassword(credentials);
  if(error){message(explain(error));return;}
  if(!data?.session){message('Autenticação incompleta. Procure o administrador.');return;}
- try{await window.EstudaSession.profile();location.replace('sessao-teste.html');}
+ try{const p=await window.EstudaSession.profile();location.replace(p.tipo==='estudante'?'estudante.html':'responsavel.html');}
  catch(e){const ok=await window.EstudaSession.leave();message('Acesso bloqueado: '+e.message+(ok?' Sessão encerrada.':' Sessão local removida; encerramento remoto não confirmado.'));client=null;}
  }catch(e){message(explain(e));}
  finally{credentials.password='';busy=false;submit.disabled=false;submit.textContent='Entrar na plataforma';form.removeAttribute('aria-busy');}
@@ -30,6 +30,6 @@
  try{
  client=window.EstudaSession.client;
  submit.disabled=true;
- (async()=>{try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){await window.EstudaSession.profile();location.replace('sessao-teste.html');}}catch(e){await window.EstudaSession.leave();client=null;message('Sessão inválida. Recarregue a página para entrar novamente.');}finally{submit.disabled=false;}})();
+ (async()=>{try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){const p=await window.EstudaSession.profile();location.replace(p.tipo==='estudante'?'estudante.html':'responsavel.html');}}catch(e){await window.EstudaSession.leave();client=null;message('Sessão inválida. Recarregue a página para entrar novamente.');}finally{submit.disabled=false;}})();
  }catch(e){message('Não foi possível carregar o serviço de autenticação. Confira a internet e recarregue a página.');}
 })();
