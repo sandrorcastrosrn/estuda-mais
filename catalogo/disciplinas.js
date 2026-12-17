@@ -31,6 +31,12 @@ const disciplinas = {
     icone: '<svg class="study-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1m6 0h1M8 15h1m6 0h1M8 19h1m6 0h1"/></svg>',
     recuperacao: false,
     capitulos: []
+  },
+  fisica: {
+    nome: "Física",
+    icone: '<svg class="study-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1"/></svg>',
+    recuperacao: false,
+    capitulos: ["Introdução à Física","Movimento e velocidade","Leis de Newton"]
   }
 };
 
@@ -56,12 +62,13 @@ const capitulosMeta = {
  {id:"figuras-de-linguagem",rota:"portugues/figuras-de-linguagem.html",chave:"estuda-figuras-v1",nomeDesempenho:"Figuras de linguagem",formato:"scores"}],
  geografia:[{id:"relacoes-internacionais"},{id:"desafios-geopoliticos"}],
  biologia:[{id:"teorias-evolucionistas",rota:"biologia/teorias-evolucionistas.html",chave:"estudamais-bio-evolucao-v1",nomeDesempenho:"Teorias evolucionistas",formato:"history"}],
- matematica:[]
+ matematica:[],
+ fisica:[{id:"introducao-fisica",anoEscolar:"1º ano do Ensino Médio"},{id:"movimento-velocidade",anoEscolar:"1º ano do Ensino Médio"},{id:"leis-newton",anoEscolar:"1º ano do Ensino Médio"}]
 };
 function catalogoCapitulo(id,i){
  const d=disciplinas[id],m=capitulosMeta[id]?.[i];
  if(!d||!m||typeof d.capitulos[i]!=="string")return null;
- return {...m,titulo:d.capitulos[i],ordem:i+1,situacao:m.rota?"disponivel":"preparacao",anoEscolar:"9º ano",recursos:m.recursos||(m.rota?["aprenda","pratique","caderno","simulado","revisao","desempenho"]:[]),referencias:m.referencias||[],simulado:m.rota?{questoes:20,ancora:"#simulado"}:null};
+ return {...m,titulo:d.capitulos[i],ordem:i+1,situacao:m.rota?"disponivel":"preparacao",anoEscolar:m.anoEscolar||"9º ano",recursos:m.recursos||(m.rota?["aprenda","pratique","caderno","simulado","revisao","desempenho"]:[]),referencias:m.referencias||[],simulado:m.rota?{questoes:20,ancora:"#simulado"}:null};
 }
 function catalogoCapitulos(){return Object.keys(disciplinas).flatMap(id=>disciplinas[id].capitulos.map((_,i)=>catalogoCapitulo(id,i)).filter(Boolean));}
 
