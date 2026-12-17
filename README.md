@@ -20,3 +20,11 @@ Autenticação, perfis, sessões, recuperação, CSP e SRI implementados. Audito
 ## Etapa 10 — integração pedagógica iniciada
 
 Preservar a main (Estuda+ 2.0) e os materiais existentes. Primeira entrega: acesso aos conteúdos legados pelo portal autenticado do estudante, sem migrar nem gravar resultados pessoais no Supabase nesta fase. Os materiais estáticos permanecem públicos; não confundir navegação autenticada com proteção de arquivos estáticos. Antes de usar dados reais, verificar armazenamento local legado, isolamento por estudante e políticas RLS. Próximas etapas: catálogo modular, administração pedagógica, banco de questões, aprendizagem, portal do responsável, interatividade, ampliação de conteúdos, testes e publicação autorizada.
+
+## Etapa 10 — concluída em 17/12/2026
+
+Responsável informou aprovação de 7/7 testes complementares: três ícones, retorno ao portal, retorno à central, saída e bloqueio do portal após saída. Integração inicial preservada; materiais estáticos públicos e desempenho ainda local. Ressalvas da etapa 9 mantidas.
+
+## Etapa 11 — planejamento iniciado
+
+Extrair catálogo de disciplinas e capítulos da apresentação, preservar identificadores, ordem, rotas e conteúdos existentes; prever metadados e recursos opcionais. Validar compatibilidade antes de migrar para gerenciamento pedagógico e banco de dados. Main permanece preservada.
