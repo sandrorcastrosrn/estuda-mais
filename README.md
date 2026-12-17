@@ -42,3 +42,7 @@ Responsável confirmou 9/9 testes aprovados: início, capítulos de Português e
 ### Encerramento da etapa 11 — 17/12/2026
 
 Responsável confirmou 7/7 testes de expansão: Física, ícone, três capítulos em preparação, biblioteca, simulados e preservação das quatro disciplinas anteriores. Inclusão realizada somente no catálogo, sem alteração do index.html. Total: 7 verificações estáticas + 9 testes funcionais + 7 testes de expansão aprovados. Etapa 11 encerrada; cinco disciplinas, nove capítulos cadastrados, quatro com materiais. Física permanece no catálogo de desenvolvimento. Recursos futuros, listas paralelas, registros locais e ressalvas de segurança permanecem conforme documentação anterior. Próxima etapa: administração pedagógica, com autorização e controle de acesso próprios antes de persistir dados.
+
+## Rodada integrada 12–18 (17/12/2026)
+
+Padronização SVG no catálogo e referências de capítulos/desempenho. Administração inicial em admin.html/admin.js, dependente da migração supabase/etapa12.sql (não aplicada); acesso exige perfil existente e autorização separada em estuda_admins. CRUD parcial de materiais; publicação ainda não integrada à leitura do estudante. Capítulo piloto Física/movimento e velocidade com três questões, revisão em memória e simulação. Não há persistência individual, banco de questões geral, vínculo responsável-estudante ou validação integrada nesta rodada. Usar somente contas e dados fictícios; não publicar main. Testes de navegador pendentes.
