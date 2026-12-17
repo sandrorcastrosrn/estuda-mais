@@ -183,56 +183,8 @@ header h1 .study-icon{width:38px;height:38px;margin-right:8px}
   Estuda+ — Aprender um pouco mais a cada dia.
 </footer>
 
+<script src="catalogo/disciplinas.js"></script>
 <script>
-const disciplinas = {
-  portugues: {
-    nome: "Língua Portuguesa",
-    icone: '<svg class="study-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c4-2 7-1 10 1v15c-3-2-6-3-10-1zM22 5c-4-2-7-1-10 1v15c3-2 6-3 10-1z"/></svg>',
-    recuperacao: true,
-    capitulos: [
-      "Concordância verbal",
-      "Verbos: usos e efeitos de sentido",
-      "Tipos de figuras de linguagem"
-    ]
-  },
-  geografia: {
-    nome: "Geografia",
-    icone: '<svg class="study-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg>',
-    recuperacao: true,
-    capitulos: [
-      "As relações internacionais na era da globalização",
-      "Desafios geopolíticos no século XXI"
-    ]
-  },
-  biologia: {
-    nome: "Biologia",
-    icone: '<svg class="study-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3C9 2 3 7 4 14c1 7 10 8 14 1 2-4 2-8 2-12ZM3 22 16 9"/></svg>',
-    recuperacao: true,
-    capitulos: [
-      "Teorias evolucionistas e a seleção natural"
-    ]
-  },
-  matematica: {
-    nome: "Matemática",
-    icone: '<svg class="study-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1m6 0h1M8 15h1m6 0h1M8 19h1m6 0h1"/></svg>',
-    recuperacao: false,
-    capitulos: []
-  }
-};
-
-const ambientes = [
-  ["📖","Aprenda","Aulas teóricas e explicações."],
-  ["💡","Exemplos resolvidos","Aprendizagem passo a passo."],
-  ["📝","Resumo","Principais conceitos do capítulo."],
-  ["📊","Infográficos","Esquemas e recursos visuais."],
-  ["🃏","Cartões didáticos","Memorização e revisão."],
-  ["✏️","Pratique","Exercícios com correção imediata."],
-  ["📓","Atividades no caderno","Questões discursivas."],
-  ["📂","Apostila","Materiais de estudo em PDF."],
-  ["📋","Simulado","20 questões com três alternativas."],
-  ["🔄","Revisão dos erros","Retomada das dificuldades."]
-];
-
 const conteudo = document.getElementById("conteudo");
 
 function mostrar(html) {
@@ -292,7 +244,7 @@ function disciplina(id) {
     <p>${d.capitulos.length===1?"1 capítulo":d.capitulos.length?d.capitulos.length+" capítulos":"Novos capítulos"}</p>
     ${d.capitulos.length ? d.capitulos.map((c,i)=>`
       <article class="capitulo">
-<span class="etiqueta ${(id === 'portugues' && i < 3) || (id === 'biologia' && i === 0) ? '' : 'pendente'}" style="${(id === 'portugues' && i < 3) || (id === 'biologia' && i === 0) ? 'background:#e1f1e8;color:#21865a;' : ''}">${(id === 'portugues' && i < 3) || (id === 'biologia' && i === 0) ? 'Disponível para estudo' : 'Em preparação'}</span>
+<span class="etiqueta ${catalogoCapitulo(id,i)?.situacao === 'disponivel' ? '' : 'pendente'}" style="${catalogoCapitulo(id,i)?.situacao === 'disponivel' ? 'background:#e1f1e8;color:#21865a;' : ''}">${catalogoCapitulo(id,i)?.situacao === 'disponivel' ? 'Disponível para estudo' : 'Em preparação'}</span>
         <h3>Capítulo ${i+1} — ${c}</h3>
         <button onclick="capitulo('${id}',${i})">
           Acessar capítulo
@@ -302,24 +254,9 @@ function disciplina(id) {
   `);
 }
   function capitulo(id,i) {
-  if (id === "portugues" && i === 0) {
-    window.location.href = "portugues/concordancia-verbal.html";
-    return;
-  }
-
-  if (id === "portugues" && i === 1) {
-    window.location.href = "portugues/verbos-usos-e-efeitos.html";
-    return;
-  }
-
-  if (id === "portugues" && i === 2) {
-    window.location.href = "portugues/figuras-de-linguagem.html";
-    return;
-  }
-  if (id === "biologia" && i === 0) {
-  window.location.href = "biologia/teorias-evolucionistas.html";
-  return;
-}
+  const meta = catalogoCapitulo(id,i);
+  if(!meta)return disciplina(id);
+  if(meta.rota){window.location.href=meta.rota;return;}
 const d = disciplinas[id];
 mostrar(`
     <button onclick="disciplina('${id}')">← Voltar</button>
@@ -370,7 +307,7 @@ function biblioteca() {
   `);
 }
 
-function simChapterLink(id,i){return ({portugues:['portugues/concordancia-verbal.html','portugues/verbos-usos-e-efeitos.html','portugues/figuras-de-linguagem.html'],biologia:['biologia/teorias-evolucionistas.html']}[id]||[])[i]}
+function simChapterLink(id,i){return catalogoCapitulo(id,i)?.rota;}
 function simulados() {
   mostrar(`
     <button onclick="inicio()">← Início</button>
@@ -391,8 +328,8 @@ function simulados() {
 
 function dashRead(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return {}}}
 function dashRows(){
- const defs=[['Concordância verbal','estuda-mais-concordancia-v2','portugues/concordancia-verbal.html'],['Verbos','estuda-mais-verbos-v1','portugues/verbos-usos-e-efeitos.html'],['Figuras de linguagem','estuda-figuras-v1','portugues/figuras-de-linguagem.html'],['Teorias evolucionistas','estudamais-bio-evolucao-v1','biologia/teorias-evolucionistas.html']];
- const rows=defs.map(([name,key,path],i)=>{const s=dashRead(key),p=dashRead(key+'-sim73');return {name,n:20,h:(i===3?s.history||[]:s.scores||[]).map(h=>({date:h.date,ok:i===3?h.n:Math.round(h.note*2)})),errors:Array.isArray(s.errors)?s.errors:[],link:path+'#revisao',start:path+'#simulado',active:!!p.a&&!p.done}});
+ const defs=catalogoCapitulos().filter(c=>c.chave&&c.rota);
+ const rows=defs.map(c=>{const s=dashRead(c.chave),p=dashRead(c.chave+'-sim73'),bio=c.formato==='history';return {name:c.nomeDesempenho||c.titulo,n:c.simulado.questoes,h:(bio?s.history||[]:s.scores||[]).map(h=>({date:h.date,ok:bio?h.n:Math.round(h.note*2)})),errors:Array.isArray(s.errors)?s.errors:[],link:c.rota+'#revisao',start:c.rota+c.simulado.ancora,active:!!p.a&&!p.done}});
  rows.push({name:'Português — Simulado geral',n:25,h:[...lp.h].reverse().map(h=>({date:h.date,ok:h.total,mode:h.m?'Estudo':'Prova'})),errors:lp.p?.f?lpBank.map((q,i)=>lp.p.a[i]!==q.k?i:-1).filter(i=>i>=0):[],action:lp.p?.f?'lpResult()':null});
  rows.push({name:'Preparatório IFPI',n:60,h:[...dadosIF.h].reverse().map(h=>({date:h.data,ok:h.pt+h.mat,detail:'Português '+h.pt+'/30 · Matemática '+h.mat+'/30'})),errors:dadosIF.p?.fim?banco.map((q,i)=>dadosIF.p.a[i]!==q.k?i:-1).filter(i=>i>=0):[],action:dadosIF.p?.fim?'resultado()':null});
  return rows;
