@@ -63,12 +63,12 @@ const capitulosMeta = {
  geografia:[{id:"relacoes-internacionais"},{id:"desafios-geopoliticos"}],
  biologia:[{id:"teorias-evolucionistas",rota:"biologia/teorias-evolucionistas.html",chave:"estudamais-bio-evolucao-v1",nomeDesempenho:"Teorias evolucionistas",formato:"history"}],
  matematica:[],
- fisica:[{id:"introducao-fisica",anoEscolar:"1º ano do Ensino Médio"},{id:"movimento-velocidade",anoEscolar:"1º ano do Ensino Médio"},{id:"leis-newton",anoEscolar:"1º ano do Ensino Médio"}]
+ fisica:[{id:"introducao-fisica",anoEscolar:"1º ano do Ensino Médio"},{id:"movimento-velocidade",rota:"fisica/movimento-velocidade.html",simulado:{questoes:3,ancora:"#simulado"},recursos:["aprenda","simulacao","cartoes","pratique","revisao"],anoEscolar:"1º ano do Ensino Médio"},{id:"leis-newton",anoEscolar:"1º ano do Ensino Médio"}]
 };
 function catalogoCapitulo(id,i){
  const d=disciplinas[id],m=capitulosMeta[id]?.[i];
  if(!d||!m||typeof d.capitulos[i]!=="string")return null;
- return {...m,disciplina:id,titulo:d.capitulos[i],ordem:i+1,situacao:m.rota?"disponivel":"preparacao",anoEscolar:m.anoEscolar||"9º ano",recursos:m.recursos||(m.rota?["aprenda","pratique","caderno","simulado","revisao","desempenho"]:[]),referencias:m.referencias||[],simulado:m.rota?{questoes:20,ancora:"#simulado"}:null};
+ return {...m,disciplina:id,titulo:d.capitulos[i],ordem:i+1,situacao:m.rota?"disponivel":"preparacao",anoEscolar:m.anoEscolar||"9º ano",recursos:m.recursos||(m.rota?["aprenda","pratique","caderno","simulado","revisao","desempenho"]:[]),referencias:m.referencias||[],simulado:m.simulado||(m.rota?{questoes:20,ancora:"#simulado"}:null)};
 }
 function catalogoCapitulos(){return Object.keys(disciplinas).flatMap(id=>disciplinas[id].capitulos.map((_,i)=>catalogoCapitulo(id,i)).filter(Boolean));}
 
