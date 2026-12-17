@@ -61,6 +61,9 @@ const capitulosMeta = {
 function catalogoCapitulo(id,i){
  const d=disciplinas[id],m=capitulosMeta[id]?.[i];
  if(!d||!m||typeof d.capitulos[i]!=="string")return null;
- return {...m,titulo:d.capitulos[i],ordem:i+1,situacao:m.rota?"disponivel":"preparacao",anoEscolar:"9º ano",recursos:m.recursos||[],referencias:m.referencias||[],simulado:m.rota?{questoes:20,ancora:"#simulado"}:null};
+ return {...m,titulo:d.capitulos[i],ordem:i+1,situacao:m.rota?"disponivel":"preparacao",anoEscolar:"9º ano",recursos:m.recursos||(m.rota?["aprenda","pratique","caderno","simulado","revisao","desempenho"]:[]),referencias:m.referencias||[],simulado:m.rota?{questoes:20,ancora:"#simulado"}:null};
 }
 function catalogoCapitulos(){return Object.keys(disciplinas).flatMap(id=>disciplinas[id].capitulos.map((_,i)=>catalogoCapitulo(id,i)).filter(Boolean));}
+
+// Tipos extensíveis; a presença no catálogo não implica implementação do recurso.
+const tiposRecursos = Object.freeze(["aprenda","exemplos","resumo","infograficos","cartoes","pratique","caderno","apostila","simulado","revisao","desempenho","video","link","simulacao","jogo"]);
