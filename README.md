@@ -34,3 +34,7 @@ Extrair catálogo de disciplinas e capítulos da apresentação, preservar ident
 11.1: inventário de quatro disciplinas, seis capítulos previstos, quatro arquivos didáticos e dois capítulos em preparação. Matemática sem capítulos; questões no preparatório IFPI.
 11.2–11.3: catálogo em catalogo/disciplinas.js, metadados de capítulos e tipos de recursos opcionais; index.html consulta catálogo para disponibilidade, rotas, simulados e desempenho. Preservados índices, rotas e chaves locais. Títulos e metadados ainda são listas paralelas; manter alinhamento até evolução do modelo na etapa 12. Não há cadastro administrativo nem novos recursos interativos implementados nesta entrega.
 11.4: verificações estáticas de carregamento, rotas, chaves, desempenho, simulados, saída e ícones aprovadas. Testes de navegador e expansão experimental pendentes; não declarar etapa integralmente validada. Materiais públicos e desempenho local; usar dados fictícios. Main preservada.
+
+### Validação funcional da etapa 11
+
+Responsável confirmou 9/9 testes aprovados: início, capítulos de Português e Biologia, Geografia, Matemática, biblioteca, simulados, histórico e controles de portal/saída. Resta teste experimental de expansão do catálogo antes do encerramento definitivo.
