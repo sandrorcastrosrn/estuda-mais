@@ -60,7 +60,7 @@ const capitulosMeta = {
  {id:"concordancia-verbal",rota:"portugues/concordancia-verbal.html",chave:"estuda-mais-concordancia-v2",nomeDesempenho:"Concordância verbal",formato:"scores"},
  {id:"verbos-usos-e-efeitos",rota:"portugues/verbos-usos-e-efeitos.html",chave:"estuda-mais-verbos-v1",nomeDesempenho:"Verbos",formato:"scores"},
  {id:"figuras-de-linguagem",rota:"portugues/figuras-de-linguagem.html",chave:"estuda-figuras-v1",nomeDesempenho:"Figuras de linguagem",formato:"scores"}],
- geografia:[{id:"relacoes-internacionais"},{id:"desafios-geopoliticos"}],
+ geografia:[{id:"relacoes-internacionais",rota:"geografia/recuperacao.html",chave:"geo-rec-0",nomeDesempenho:"Geografia — Relações internacionais",formato:"history",simulado:{questoes:20,ancora:"#simulado0"}},{id:"desafios-geopoliticos",rota:"geografia/recuperacao.html",chave:"geo-rec-1",nomeDesempenho:"Geografia — Desafios geopolíticos",formato:"history",simulado:{questoes:20,ancora:"#simulado1"}}],
  biologia:[{id:"teorias-evolucionistas",rota:"biologia/teorias-evolucionistas.html",chave:"estudamais-bio-evolucao-v1",nomeDesempenho:"Teorias evolucionistas",formato:"history"}],
  matematica:[],
  fisica:[{id:"introducao-fisica",anoEscolar:"1º ano do Ensino Médio"},{id:"movimento-velocidade",rota:"fisica/movimento-velocidade.html",simulado:{questoes:3,ancora:"#simulado"},recursos:["aprenda","simulacao","cartoes","pratique","revisao"],anoEscolar:"1º ano do Ensino Médio"},{id:"leis-newton",anoEscolar:"1º ano do Ensino Médio"}]
