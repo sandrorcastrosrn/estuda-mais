@@ -46,3 +46,7 @@ Responsável confirmou 7/7 testes de expansão: Física, ícone, três capítulo
 ## Rodada integrada 12–18 (17/12/2026)
 
 Padronização SVG no catálogo e referências de capítulos/desempenho. Administração inicial em admin.html/admin.js, dependente da migração supabase/etapa12.sql (não aplicada); acesso exige perfil existente e autorização separada em estuda_admins. CRUD parcial de materiais; publicação ainda não integrada à leitura do estudante. Capítulo piloto Física/movimento e velocidade com três questões, revisão em memória e simulação. Não há persistência individual, banco de questões geral, vínculo responsável-estudante ou validação integrada nesta rodada. Usar somente contas e dados fictícios; não publicar main. Testes de navegador pendentes.
+
+### Validação integrada — 17/12/2026
+
+Responsável confirmou 14/14 testes aprovados: login, cinco disciplinas, ícones de capítulos/simulados/desempenho/ambientes, capítulo piloto de Física, simulação, cartões, exercícios, resultado, revisão, conteúdos anteriores e portal/saída. Validação restrita às funcionalidades testadas; administração, persistência individual, banco geral e vínculo responsável-estudante continuam pendentes. Não autoriza publicação oficial.
