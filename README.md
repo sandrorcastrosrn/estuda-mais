@@ -28,3 +28,9 @@ Responsável informou aprovação de 7/7 testes complementares: três ícones, r
 ## Etapa 11 — planejamento iniciado
 
 Extrair catálogo de disciplinas e capítulos da apresentação, preservar identificadores, ordem, rotas e conteúdos existentes; prever metadados e recursos opcionais. Validar compatibilidade antes de migrar para gerenciamento pedagógico e banco de dados. Main permanece preservada.
+
+## Etapa 11 — implementação inicial (17/12/2026)
+
+11.1: inventário de quatro disciplinas, seis capítulos previstos, quatro arquivos didáticos e dois capítulos em preparação. Matemática sem capítulos; questões no preparatório IFPI.
+11.2–11.3: catálogo em catalogo/disciplinas.js, metadados de capítulos e tipos de recursos opcionais; index.html consulta catálogo para disponibilidade, rotas, simulados e desempenho. Preservados índices, rotas e chaves locais. Títulos e metadados ainda são listas paralelas; manter alinhamento até evolução do modelo na etapa 12. Não há cadastro administrativo nem novos recursos interativos implementados nesta entrega.
+11.4: verificações estáticas de carregamento, rotas, chaves, desempenho, simulados, saída e ícones aprovadas. Testes de navegador e expansão experimental pendentes; não declarar etapa integralmente validada. Materiais públicos e desempenho local; usar dados fictícios. Main preservada.
