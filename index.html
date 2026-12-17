@@ -313,13 +313,13 @@ function simulados() {
   mostrar(`
     <button onclick="inicio()">← Início</button>
     <h2>📋 Central de simulados</h2>${lpCard()}${entrada()}
-    <p>Simulados por capítulo • 20 questões cada.</p>
+    <p>Simulados e atividades por capítulo.</p>
     ${Object.entries(disciplinas).filter(([id,d])=>d.capitulos.length>0).map(([id,d])=>`
       <h3>${d.icone} ${d.nome}</h3>
       ${d.capitulos.map((c,i)=>`
         <article class="capitulo">
           <h3>${d.icone} ${c}</h3>
-          <p>20 questões • 3 alternativas • tempo opcional</p>
+          <p>${catalogoCapitulo(id,i)?.simulado?.questoes||20} questões • 3 alternativas</p>
           ${simChapterLink(id,i)?'<span class="etiqueta">Disponível</span><p><a href="'+simChapterLink(id,i)+'#simulado">Acessar simulado</a></p>':'<span class="etiqueta pendente">Em preparação</span>'}
         </article>
       `).join("")}
