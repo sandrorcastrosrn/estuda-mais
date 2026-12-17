@@ -12,3 +12,11 @@ Portal educacional de aprendizagem e recuperação escolar do 9º ano do Ensino 
 - Biblioteca Supabase JS atualizada para 2.119.0 nas cinco páginas de autenticação/sessão, com SRI SHA-384 calculado pelo responsável a partir do arquivo baixado via Chrome do jsDelivr e crossorigin anonymous. Correspondência com a resposta CDN e compatibilidade em execução ainda devem ser testadas. Revisão completa de dependências e histórico pendente.
 - `teste-conexao.html` e `sessao-teste.html` são recursos de desenvolvimento: excluir da distribuição de produção. `sessao-teste.js` ainda é necessário aos portais; não excluir sem migrar referências.
 - Antes da publicação: validar CSP no navegador, recuperação, sessões, RLS, URLs HTTPS, CAPTCHA, MFA, SMTP e políticas de senha. Avaliar cabeçalhos HTTP de segurança no ambiente de hospedagem.
+
+## Etapa 9 — encerramento de desenvolvimento com ressalvas (17/12/2026)
+
+Autenticação, perfis, sessões, recuperação, CSP e SRI implementados. Auditoria npm anteriormente relatada sem vulnerabilidades; histórico de 32 commits anteriormente revisado. Não equivale a certificação de segurança. Pendências: teste completo de recuperação PKCE no mesmo navegador e origem; confirmação em execução de CSP/SRI; revisão das configurações Supabase e política de senhas; validação das RLS antes de integrar dados pessoais; demais verificações de produção já listadas acima. Manter somente contas fictícias nos testes até validar os controles pertinentes.
+
+## Etapa 10 — integração pedagógica iniciada
+
+Preservar a main (Estuda+ 2.0) e os materiais existentes. Primeira entrega: acesso aos conteúdos legados pelo portal autenticado do estudante, sem migrar nem gravar resultados pessoais no Supabase nesta fase. Os materiais estáticos permanecem públicos; não confundir navegação autenticada com proteção de arquivos estáticos. Antes de usar dados reais, verificar armazenamento local legado, isolamento por estudante e políticas RLS. Próximas etapas: catálogo modular, administração pedagógica, banco de questões, aprendizagem, portal do responsável, interatividade, ampliação de conteúdos, testes e publicação autorizada.
