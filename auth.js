@@ -5,7 +5,7 @@
  function message(s){status.textContent=s;}
  function hide(){password.type='password';toggle.textContent='Mostrar';toggle.setAttribute('aria-pressed','false');}
  toggle.addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';toggle.textContent=visible?'Ocultar':'Mostrar';toggle.setAttribute('aria-pressed',String(visible));});
- document.getElementById('recover').addEventListener('click',()=>message('A recuperação de senha será disponibilizada na etapa 9.3.8.'));
+ document.getElementById('recover').addEventListener('click',()=>{if(!busy)location.assign('recuperar-senha.html');});
  function explain(e){
  const code=e?.code;
  if(code==='invalid_credentials'||code==='email_not_confirmed'||code==='user_banned')return 'Não foi possível entrar. Confira o e-mail e a senha ou procure o administrador.';
