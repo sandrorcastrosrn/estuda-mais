@@ -38,3 +38,7 @@ Extrair catálogo de disciplinas e capítulos da apresentação, preservar ident
 ### Validação funcional da etapa 11
 
 Responsável confirmou 9/9 testes aprovados: início, capítulos de Português e Biologia, Geografia, Matemática, biblioteca, simulados, histórico e controles de portal/saída. Resta teste experimental de expansão do catálogo antes do encerramento definitivo.
+
+### Encerramento da etapa 11 — 17/12/2026
+
+Responsável confirmou 7/7 testes de expansão: Física, ícone, três capítulos em preparação, biblioteca, simulados e preservação das quatro disciplinas anteriores. Inclusão realizada somente no catálogo, sem alteração do index.html. Total: 7 verificações estáticas + 9 testes funcionais + 7 testes de expansão aprovados. Etapa 11 encerrada; cinco disciplinas, nove capítulos cadastrados, quatro com materiais. Física permanece no catálogo de desenvolvimento. Recursos futuros, listas paralelas, registros locais e ressalvas de segurança permanecem conforme documentação anterior. Próxima etapa: administração pedagógica, com autorização e controle de acesso próprios antes de persistir dados.
