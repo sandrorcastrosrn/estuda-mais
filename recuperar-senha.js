@@ -21,7 +21,14 @@ const assurance=await client.auth.mfa.getAuthenticatorAssuranceLevel();
 if(assurance.error||assurance.data.nextLevel==='aal2'&&assurance.data.currentLevel!=='aal2'){await client.auth.signOut({scope:'local'});throw Error('Verificação adicional necessária');}
 authorized=true;reset.hidden=false;msg('Informe sua nova senha.');
 }else{request.hidden=false;msg('Informe o e-mail da sua conta.');}
-}catch(e){request.hidden=!client;msg('Não foi possível validar o link ou carregar o serviço. Solicite outro link no mesmo navegador.');}
+}catch(e){
+ authorized=false;reset.hidden=true;
+ if(code||failed){
+  try{if(client&&mem.size)await client.auth.signOut({scope:'local'});}catch{}
+  mem.clear();try{localStorage.removeItem(verifier);}catch{}
+ }
+ request.hidden=!client;msg('Não foi possível validar o link ou carregar o serviço. Solicite outro link no mesmo navegador.');
+}
 request.addEventListener('submit',async e=>{
 e.preventDefault();if(busy||!client)return;busy=true;const b=request.querySelector('button');b.disabled=true;msg('Solicitando recuperação...');
 try{const {error}=await client.auth.resetPasswordForEmail($('email').value.trim(),{redirectTo:location.origin+location.pathname});if(error)throw error;msg('Se o endereço estiver cadastrado e autorizado, você receberá instruções de recuperação. Confira também o spam.');}catch(e){msg(explain(e));}finally{busy=false;b.disabled=false;}
